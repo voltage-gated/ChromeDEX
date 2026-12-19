@@ -1,0 +1,72 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../content.css">
+<script>
+window.__store={};window.chrome={storage:{local:{get:(d,cb)=>cb(Object.assign({},d)),set:(v,cb)=>cb&&cb()},onChanged:{addListener(){}}},runtime:{lastError:null,onMessage:{addListener(f){window.__diag=f}},getManifest:()=>({version:'0.4.1'})}};
+</script>
+<script src="../inject-main.js"></script><script src="../patterns.js"></script><script src="../content.js"></script>
+</head><body><main id="m"></main>
+<script>
+function toolBlock(label, err){return '<div class="block-X"><div data-chatgpt-search-message-ids="u"><div class="group/activity-header relative inline-flex"><span role="status" class="cadencedShimmer-a">'+label+'</span><div class="relative ms-auto shrink-0"><button aria-label="CSP 꺼짐. 개발자 설정 열기">CSP 꺼짐</button></div></div><div class="relative h-full min-h-0" data-mcp-app-portal-target><div class="group/mcp-app" data-mcp-app-frame><iframe src="about:blank"></iframe></div>'+(err?'<div><h3>DevSpace을(를) 표시하지 못했습니다</h3><p>다시 시도</p></div>':'')+'</div></div></div>'}
+function thought(t){return '<div class="block-X"><span data-chatgpt-agent-turn-start></span><div class="flex min-w-0 items-start gap-3"><div class="min-w-0 flex-1"><div class="min-w-0 text-size-chat relative overflow-visible py-0"><div class="flex min-w-0 flex-col"><div class="group/activity-header">'+t+'</div></div></div></div></div></div>'}
+function md(t){return '<div class="block-X"><div data-chatgpt-search-message-ids="a"><div class="MarkdownRoot-z" data-markdown-text-style><p>'+t+'</p></div></div></div>'}
+function panel(){let s='<div class="block-X"><div class="flex min-w-0 items-start gap-3"><div class="min-w-0 flex-1"><div class="min-w-0 text-size-chat relative overflow-visible py-0"><div class="flex flex-col gap-4">';
+ s+='<div class="MarkdownRoot-z" data-markdown-text-style><p>해설 문단 A</p></div>';
+ for(let i=0;i<5;i++) s+='<div class="min-w-0 text-size-chat relative overflow-visible py-0"><div class="flex min-w-0 flex-col"><img alt="AD"><span>단계 요약 '+i+'</span></div></div>';
+ s+='<div class="MarkdownRoot-z" data-markdown-text-style><p>해설 문단 B</p></div></div></div></div></div></div>';return s}
+function stepRows(){let s='';for(const t of ['Interacted with DevSpace','점검하고 수정한 후보 검증','DEMO 오디오 변환 미리보기 계산 완료']) s+='<div class="min-w-0 text-size-chat relative overflow-visible py-0"><div class="flex min-w-0 flex-col"><div class="group/activity-header relative inline-flex"><span class="inline-flex min-w-0 gap-1.5"><img alt="AD">'+'<span class="step">'+t+'</span></span></div></div></div>';return s}
+let a='<div data-content-search-turn-key="k"><div class="flex flex-col gap-1.5"><div class="group flex flex-col" data-talvt-turn-state="complete"><div class="flex flex-col gap-3 browser:gap-1">'+thought('3m 16s 동안 처리함');
+for(let i=0;i<8;i++) a+=toolBlock('DevSpace 열지 못함', i%2);
+a+=toolBlock('긴 도구 해설').replace('</iframe>', '</iframe><div class="MarkdownRoot-z" data-markdown-text-style><p>'+('PRIVATE_MODEL_COMMENTARY '.repeat(30))+'</p></div>');
+a+='<section class="missed-fixture"><button aria-label="CSP 꺼짐">CSP 꺼짐</button></section>';
+a+=md('Waiting for a tool result.')+md('최종 답변 본문입니다. '.repeat(30))+'</div></div></div></div>';
+function panel2(){let s='<div class="block-X"><div class="flex min-w-0 items-start gap-3"><div class="min-w-0 flex-1"><div class="min-w-0 text-size-chat relative overflow-visible py-0"><div class="flex min-w-0 flex-col"><div class="group/activity-header">2m 18s 동안 처리함</div><div><div class="flex flex-col gap-2 pt-2 pb-1">';
+ for(let i=0;i<3;i++) s+='<div><div data-chatgpt-search-message-ids="p"><div class="group/activity-header relative inline-flex"><span class="p2">DevSpace 열림</span><div class="relative ms-auto shrink-0"><button aria-label="CSP 꺼짐. 개발자 설정 열기">CSP 꺼짐</button></div></div><div class="relative h-full min-h-0" data-mcp-app-portal-target><div class="group/mcp-app" data-mcp-app-frame><iframe></iframe></div></div></div></div><div><div data-chatgpt-search-message-ids="w"><div class="MarkdownRoot-z p2w" data-markdown-text-style>Waiting for a tool result.</div></div></div>';
+ return s+'</div></div></div></div></div></div></div>'}
+let b='<div data-content-search-turn-key="k2"><div class="group flex flex-col" data-talvt-turn-state="streaming"><div class="flex flex-col gap-3 browser:gap-1">'+thought('4m 23s 동안 처리함')+panel()+stepRows()+panel2()+'</div></div></div>';
+document.getElementById('m').innerHTML=a+b+'<div role="alert">메시지 전송 시간이 초과되었습니다</div>';
+// Property assignment passes through MAIN interception without any network request.
+const heldFrame=document.querySelector('iframe');
+heldFrame.src='https://mock.web-sandbox.oaiusercontent.com/private-widget-id';
+setTimeout(()=>{ // streaming add
+  const list=document.querySelectorAll('[data-talvt-turn-state] > div')[1]; list.insertAdjacentHTML('beforeend', toolBlock('앱 여는 중')+toolBlock('앱 여는 중'));
+},1200);
+setTimeout(()=>{
+  const vis=e=>getComputedStyle(e).display!=='none'&&!e.closest('[style*="display: none"]')&&e.offsetParent!==null;
+  const r={};
+  const turns=document.querySelectorAll('[data-talvt-turn-state]');
+  r.bars=[...document.querySelectorAll('.tfc-bar')].map(b=>b.textContent);
+  r.toolVisible=[...document.querySelectorAll('[data-mcp-app-portal-target]')].filter(vis).length;
+  r.cspVisible=[...document.querySelectorAll('button[aria-label^=CSP]')].filter(vis).length;
+  r.thoughtVisible=[...document.querySelectorAll('[class*="group/activity-header"]')].filter(e=>/처리함/.test(e.textContent)).map(vis);
+  r.waitingVisible=[...document.querySelectorAll('p')].filter(p=>/Waiting/.test(p.textContent)).map(vis);
+  r.answerVisible=[...document.querySelectorAll('p')].filter(p=>/최종 답변/.test(p.textContent)).map(vis);
+  r.commentaryVisible=[...document.querySelectorAll('p')].filter(p=>/해설/.test(p.textContent)).map(vis);
+  r.panel2Visible=[...document.querySelectorAll('.p2,.p2w')].filter(vis).length;
+  r.stepRowsVisible=[...document.querySelectorAll('.step')].filter(vis).length;
+  r.stepsVisible=[...document.querySelectorAll('img[alt=AD]')].filter(vis).length;
+  document.querySelector('.tfc-bar').click();
+  r.afterOpenToolVisible=[...turns[0].querySelectorAll('[data-mcp-app-portal-target]')].filter(vis).length;
+  window.__diag({type:'tfc:diagnostics'},null,x=>{
+    const d=JSON.parse(x.json);r.diag=d.turns;r.summary=d.summary;
+    const number=v=>typeof v==='number'&&Number.isFinite(v);
+    r.diagnosticChecks={
+      summary:d.summary.version==='0.4.1'&&Number.isFinite(Date.parse(d.summary.capturedAt))&&number(d.summary.chrome)&&typeof d.summary.path==='string'&&Array.isArray(d.summary.hints)&&d.summary.hints.every(h=>typeof h==='string'),
+      main:d.main?.settingsKnown===true&&d.main.deferWidgets===true&&d.main.held===1&&d.main.connected===1&&d.main.disconnected===0&&number(d.main.released)&&d.main.hosts['mock.web-sandbox.oaiusercontent.com']===1,
+      turns:d.turns.every(t=>['block','step','row','waiting'].every(k=>number(t.folded[k]))&&typeof t.bar==='boolean'&&t.barPositionOK===true&&typeof t.open==='boolean'&&['total','held','loaded'].every(k=>number(t.widgets[k]))&&number(t.cspBadges)&&number(t.activityHeaders)&&number(t.commentary)&&number(t.textLength))&&d.turns[0].folded.block===9&&d.turns[0].folded.waiting===1&&d.turns[1].folded.step===5&&d.turns[1].folded.row===3&&d.turns[1].folded.block===5&&d.turns[1].folded.waiting===3,
+      page:number(d.page.elements)&&d.page.iframes.total===14&&d.page.iframes.hosts['*.web-sandbox.oaiusercontent.com']===1&&typeof d.page.stopButton.present==='boolean'&&Array.isArray(d.page.stopButton.selectors)&&Array.isArray(d.page.banners)&&d.page.banners.every(b=>typeof b.phrase==='string'&&number(b.count))&&(d.page.memory===null||number(d.page.memory.usedJSHeapSizeMB))&&(d.page.animations===null||number(d.page.animations))&&number(d.page.cadencedShimmer),
+      banner:d.page.banners.some(b=>b.phrase==='메시지 전송 시간이 초과'&&b.count===1),
+      perf:number(d.perf.refresh.count)&&d.perf.refresh.count>0&&number(d.perf.refresh.lastMs)&&number(d.perf.refresh.averageMs)&&number(d.perf.refresh.maxMs)&&Number.isFinite(Date.parse(d.perf.refresh.lastAt))&&number(d.perf.refresh.turnsProcessed)&&number(d.perf.mutationCallbacks)&&(d.perf.longtask===null||(number(d.perf.longtask.count)&&number(d.perf.longtask.maxMs)&&Array.isArray(d.perf.longtask.recent))),
+      missed:Array.isArray(d.missed)&&d.missed.length===1&&d.missed[0].kind==='csp'&&d.missed[0].state==='complete'&&d.missed[0].evidence.length<=60&&Array.isArray(d.missed[0].chain)&&d.missed[0].chain.length<=10&&typeof d.missed[0].item.tag==='string',
+      overHidden:Array.isArray(d.overHidden)&&d.overHidden.length>=1&&d.overHidden.some(o=>o.reasons.includes('markdown')&&o.reasons.includes('long-text')&&o.textLength>300&&o.state==='complete'&&typeof o.item.tag==='string'),
+      thoughtHeaders:d.thoughtHeaders.count===3&&d.thoughtHeaders.items.every(h=>h.visible===null||typeof h.visible==='boolean'),
+      hints:['접히지 않은 도구 흔적 1개','overHidden 참고','메시지 전송 시간이 초과','완료된 답변의 위젯 보류 1개'].every(part=>d.summary.hints.some(h=>h.includes(part))),
+      privacy:!x.json.includes('PRIVATE_MODEL_COMMENTARY')&&!x.json.includes('최종 답변 본문')&&!x.json.includes('해설 문단')&&!x.json.includes('private-widget-id'),
+      size:new TextEncoder().encode(x.json).byteLength<=60*1024&&Array.isArray(d.truncated)
+    };
+    r.diagnosticBytes=new TextEncoder().encode(x.json).byteLength;
+  });
+  r.layoutChecks={bars:JSON.stringify(r.bars)===JSON.stringify(['\u{1f527} 도구 호출 10회펼치기 ▸','\u{1f527} 도구 호출 16회펼치기 ▸']),hidden:r.toolVisible===0&&r.cspVisible===1&&r.stepRowsVisible===0&&r.stepsVisible===0&&r.waitingVisible.every(v=>!v)&&r.panel2Visible===0,preserved:r.thoughtVisible.every(Boolean)&&r.answerVisible.every(Boolean)&&r.commentaryVisible.every(Boolean),opened:r.afterOpenToolVisible===9};
+  r.pass=Object.values(r.diagnosticChecks||{}).every(Boolean)&&Object.values(r.layoutChecks).every(Boolean);
+  document.title='DONE';document.body.setAttribute('data-result',JSON.stringify(r));
+},3000);
+</script></body></html>

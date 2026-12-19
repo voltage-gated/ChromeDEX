@@ -1,0 +1,35 @@
+/*
+ * content.js marks tool items with data-tfc-tool; this file only hides that attribute.
+ * Deliberately no :has(): v0.4.3 with broad :has() rules coincided with multi-second long tasks on the live page.
+ */
+html.tfc-on [data-talvt-turn-state]:not([data-tfc-open]) [data-tfc-tool] {
+  display: none !important;
+}
+
+html.tfc-stop-shimmer [data-talvt-turn-state="complete"] [class*="cadencedShimmer"] {
+  animation: none !important;
+}
+html.tfc-content-visibility [data-talvt-turn-state="complete"] {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+
+.tfc-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+  opacity: .8;
+  border: 1px solid rgba(128, 128, 128, .32);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  cursor: pointer;
+  margin: 4px 0;
+  min-width: 0;
+  user-select: none;
+}
+.tfc-bar:hover { opacity: 1; background: rgba(128, 128, 128, .08); }
+.tfc-bar:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.tfc-toggle { margin-left: auto; white-space: nowrap; font-size: 12px; }

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChatGPT Tool Folder</title>
+  <style>
+    :root { color-scheme: light dark; }
+    * { box-sizing: border-box; }
+    body { width: 340px; margin: 0; padding: 18px; background: Canvas; color: CanvasText; font: 13px/1.6 system-ui, sans-serif; }
+    h1 { font-size: 16px; margin: 0 0 14px; }
+    .option { display: flex; align-items: center; gap: 9px; margin: 12px 0; }
+    input[type="checkbox"] { width: 16px; height: 16px; }
+    .patterns { display: block; margin: 18px 0 6px; }
+    input[type="text"] { width: 100%; padding: 8px; border: 1px solid GrayText; border-radius: 6px; background: Field; color: FieldText; }
+    button { margin-top: 14px; padding: 7px 12px; border: 1px solid GrayText; border-radius: 6px; background: ButtonFace; color: ButtonText; cursor: pointer; }
+    p { color: GrayText; font-size: 12px; margin: 10px 0 0; }
+    #status { min-height: 20px; color: inherit; }
+    :focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <h1>ChatGPT Tool Folder</h1>
+  <label class="option"><input id="enabled" type="checkbox" checked>도구 알림 접기</label>
+  <label class="option"><input id="deferWidgets" type="checkbox" checked>완료된 답변의 위젯 로드 보류 (RAM 절약)</label>
+  <label class="option"><input id="stopShimmer" type="checkbox" checked>완료된 턴 애니메이션 정지</label>
+  <label class="option"><input id="contentVisibility" type="checkbox" checked>화면 밖 턴 렌더 생략</label>
+  <label class="patterns" for="extraPatterns">추가 위젯 호스트 패턴(쉼표 구분)</label>
+  <input id="extraPatterns" type="text" placeholder="*.example.com, widgets.example.org" maxlength="10000" spellcheck="false">
+  <p>호스트 이름만 입력하세요. * 와일드카드를 지원합니다.</p>
+  <button id="diagnostics" type="button">진단 정보 복사</button>
+  <p id="status" role="status" aria-live="polite"></p>
+  <p id="diagnostic-hints" aria-live="polite"></p>
+  <p>설정 변경 후 ChatGPT 탭을 새로고침하면 완전히 적용됩니다. 위젯이 필요하면 "위젯 로드 보류"를 끄세요.</p>
+  <script src="patterns.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
