@@ -16,11 +16,29 @@ Chrome에서 웹 ChatGPT를 쓸 때도 Codex처럼 프로젝트 단위로 작업
 
 로컬 PC 연결과 작업 관리에는 AgentDock, DevSpace, Desktop Commander, Tailscale을 사용했습니다.
 
+![두 프로젝트를 나란히 연 WEB CODER 작업 탭](docs/images/webcoder-work.png)
+
+*WEB CODER v0.8.40에서 예시 프로젝트 두 개를 연 작업 탭입니다.*
+
 ### ChatGPT Tool Folder
 
 도구를 호출할 때마다 비슷한 알림과 위젯이 화면을 차지해 답변을 읽으려면 한참씩 스크롤해야 했습니다. 그래서 Claude로 Chrome 확장 프로그램을 따로 만들어, 답변마다 반복되는 도구 호출 내역을 `🔧 도구 호출 N회` 한 줄로 접고 필요할 때 펼쳐 볼 수 있게 했습니다.
 
 이후 [ChatGPT Tool Folder v0.5.0](<WEB CODER/extensions/chatgpt-tool-folder-v0.5.0/>)을 WEB CODER에 이식했습니다.
+
+![도구 호출 8회를 한 줄로 접은 화면](docs/images/tool-folder.png)
+
+*확장 프로그램의 테스트 페이지에서 예시 도구 호출 8개를 한 줄로 접은 모습입니다.*
+
+## WEB CODER 빌드
+
+Windows x64에서 Visual Studio Build Tools(C++ 데스크톱 개발, Windows SDK)와 WebView2 Runtime을 사용합니다.
+
+1. [Microsoft.Web.WebView2 1.0.4191.47](https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.4191.47) 패키지(.nupkg)를 ZIP으로 열어 `WEB CODER/vendor/Microsoft.Web.WebView2.1.0.4191.47/`에 압축을 풉니다. 이 폴더 바로 아래에 `build/native/include/WebView2.h`가 있어야 합니다.
+2. `WEB CODER/build.cmd`의 `VCVARS`가 설치된 `vcvars64.bat`를 가리키는지 확인합니다. 기본 경로는 `C:\BuildTools\VC\Auxiliary\Build\vcvars64.bat`입니다.
+3. `WEB CODER` 폴더에서 `build.cmd`를 실행한 뒤 `Run-WebCoder.cmd`로 시작합니다.
+
+로컬 파일 작업에 사용하는 외부 도구는 별도로 연결해야 합니다.
 
 ## 개발 종료
 
