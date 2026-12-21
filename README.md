@@ -35,10 +35,18 @@ Chrome에서 웹 ChatGPT를 쓸 때도 Codex처럼 프로젝트 단위로 작업
 Windows x64에서 Visual Studio Build Tools(C++ 데스크톱 개발, Windows SDK)와 WebView2 Runtime을 사용합니다.
 
 1. [Microsoft.Web.WebView2 1.0.4191.47](https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.4191.47) 패키지(.nupkg)를 ZIP으로 열어 `WEB CODER/vendor/Microsoft.Web.WebView2.1.0.4191.47/`에 압축을 풉니다. 이 폴더 바로 아래에 `build/native/include/WebView2.h`가 있어야 합니다.
-2. `WEB CODER/build.cmd`의 `VCVARS`가 설치된 `vcvars64.bat`를 가리키는지 확인합니다. 기본 경로는 `C:\BuildTools\VC\Auxiliary\Build\vcvars64.bat`입니다.
-3. `WEB CODER` 폴더에서 `build.cmd`를 실행한 뒤 `Run-WebCoder.cmd`로 시작합니다.
+2. `WEB CODER` 폴더에서 `build.cmd`를 실행합니다. Visual Studio 설치 관리자의 `vswhere.exe`로 C++ 도구를 찾습니다. 자동으로 찾지 못하면 명령 프롬프트에서 `WEBCODER_VCVARS` 환경 변수에 `vcvars64.bat`의 전체 경로를 지정하고 다시 실행합니다.
+3. 빌드가 끝나면 `Run-WebCoder.cmd`로 시작합니다. 실행 파일과 DLL은 별도로 배포하지 않습니다.
 
-로컬 파일 작업에 사용하는 외부 도구는 별도로 연결해야 합니다.
+### 내 환경에 맞춰 쓰기
+
+개인용으로 만든 프로그램이라 사용하던 도구에 맞춘 부분이 남아 있습니다. 위 절차로 프로그램을 실행하고 두 작업 창을 열 수 있습니다. ChatGPT에서 PC의 파일을 다루려면 사용할 도구를 별도로 연결해야 합니다.
+
+- **Desktop Commander**를 쓴다면 PC에서 Remote를 실행하고 ChatGPT에 연결한 뒤 해당 대화에서 도구를 사용할 수 있는지 확인합니다. WEB CODER에서 작업 폴더를 고르는 것만으로 파일 접근 권한이 생기지는 않습니다.
+- **DevSpace와 AgentDock**은 선택 사항입니다. 개요 화면은 로컬 포트 7676과 18767을 각각 확인하므로 설치하지 않은 도구는 ‘응답 없음’으로 표시됩니다. 두 도구의 진단과 복구 기능은 해당 환경에서만 쓸 수 있습니다. Tailscale은 당시 외부 연결에 사용했으며 기본 실행에는 필요하지 않습니다.
+- 다른 포트나 경로를 쓴다면 [WebCoder.cpp](<WEB CODER/WebCoder.cpp>)에서 포트 번호와 `DevSpaceAllowedRoots`의 `%USERPROFILE%\.devspace\config.json` (`allowedRoots`), AgentDock의 `%USERPROFILE%\.agentdock\tasks` 참조를 확인한 뒤 다시 빌드합니다.
+
+‘다음 작업’에는 프로젝트별 진행 기록(`reports/analysis_progress.json`)을 읽는 코드가 있습니다. 일부 작업의 시작 여부를 확인하는 `ReconcileConfirmedNextActionStart`에는 예시 작업명 접두사 `ExampleProject `가 남아 있어, 이 기능을 쓰려면 작업 기록 형식과 이름 규칙을 맞춰야 합니다.
 
 ## 개발 종료
 
